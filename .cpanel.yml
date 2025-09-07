@@ -1,0 +1,18 @@
+# ---
+# deployment:
+#   tasks:
+#     - export DEPLOYPATH=/home/vtskerala/public_html/
+#     - /bin/cp -R . $DEPLOYPATH
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/vtskerala/public_html/
+    # - /bin/cp index.html $DEPLOYPATH
+    # - /bin/cp -R events $DEPLOYPATH
+    # - /bin/cp -R images $DEPLOYPATH
+    # - /bin/cp execom-24.html $DEPLOYPATH
+    # - /bin/cp style.css $DEPLOYPATH
+    # - /bin/cp logo-trans.png $DEPLOYPATH
+    # - /bin/cp scripts.js $DEPLOYPATH
+    - /bin/rsync -av --delete --exclude '.git' --exclude '.cpanel.yml' ./ $DEPLOYPATH
